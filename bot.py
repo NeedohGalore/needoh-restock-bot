@@ -2,6 +2,7 @@
 import os
 import json
 import urllib.request
+from urllib.error import HTTPError
 
 WEBHOOK = os.environ.get("DISCORD_WEBHOOK_URL")
 
@@ -22,8 +23,14 @@ def send_test():
         method="POST"
     )
 
-    with urllib.request.urlopen(request, timeout=15) as response:
-        print("Discord test successful:", response.status)
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            print("Discord test successful:", response.status)
+
+    except HTTPError as error:
+        print("Discord HTTP error:", error.code)
+        print("Discord response:", error.read().decode("utf-8", "replace"))
+        raise
 
 if __name__ == "__main__":
     send_test()
