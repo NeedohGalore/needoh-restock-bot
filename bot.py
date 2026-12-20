@@ -19,7 +19,10 @@ def send_test():
     request = urllib.request.Request(
         WEBHOOK,
         data=data,
-        headers={"Content-Type": "application/json"},
+        headers={
+    "Content-Type": "application/json",
+    "User-Agent": "NeeDohRestockMonitor/1.0"
+},
         method="POST"
     )
 
